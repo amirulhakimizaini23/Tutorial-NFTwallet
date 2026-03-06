@@ -1,11 +1,27 @@
 import { useState } from 'react';
-import { View, FlatList, Text } from 'react-native';
+import { View, FlatList, } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { COLORS, NFTData } from '../constants';
 import { NFTCard, HomeHeader, FocusedStatusBar } from '../components';
 
 const Home = () => {
+
+  const [nftData, setNftData] = useState(NFTData);
+
+  const handleSearch = (value) => {
+    if(!value.length) return setNftData(NFTData);
+
+    const filteredData = NFTData.filter((item) => 
+      item.name.toLowerCase().includes(value.toLowerCase())
+    );
+
+    if(filteredData.length) {
+      setNftData(filteredData);
+    } else {
+      setNftData(NFTData);
+    }
+  }
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
@@ -16,11 +32,11 @@ const Home = () => {
 
         <View style={{ zIndex: 0 }}>
         <FlatList 
-          data={NFTData}
+          data={nftData}
           renderItem={({ item }) => <NFTCard data={item} />}
           keyExtractor={(item) => item.id}
           showsHorizontalScrollIndicator={false}
-          ListHeaderComponent={<HomeHeader/>}
+          ListHeaderComponent={<HomeHeader onSearch={handleSearch} />}
         />
         </View>
 
